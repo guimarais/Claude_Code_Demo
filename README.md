@@ -29,7 +29,8 @@ Each exercise includes:
 
 ## Prerequisites
 
-- **Python 3.8 or higher**
+- **Python 3.10 or higher**
+- **uv** - Fast Python package installer and resolver ([installation guide](https://docs.astral.sh/uv/getting-started/installation/))
 - **Claude Code CLI** installed and configured
 - Basic understanding of Python programming
 
@@ -40,16 +41,27 @@ Each exercise includes:
    cd claude_code_demo
    ```
 
-2. **Create a virtual environment (recommended):**
+2. **Install uv (if not already installed):**
    ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   # On macOS and Linux:
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+
+   # On Windows:
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+   # Or using pip:
+   pip install uv
    ```
 
-3. **Install dependencies:**
+3. **Sync dependencies and create virtual environment:**
    ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
+
+   This command automatically:
+   - Creates a virtual environment (`.venv`)
+   - Installs all project dependencies from `pyproject.toml`
+   - Generates a `uv.lock` file for reproducible installs
 
 4. **Verify Claude Code is installed:**
    ```bash
@@ -61,6 +73,19 @@ Each exercise includes:
 Start the interactive tutorial:
 
 ```bash
+uv run python tutorial.py
+```
+
+Or activate the virtual environment first:
+
+```bash
+# On macOS and Linux:
+source .venv/bin/activate
+
+# On Windows:
+.venv\Scripts\activate
+
+# Then run:
 python tutorial.py
 ```
 
@@ -121,9 +146,33 @@ Transform poorly written code into clean, maintainable code following Python bes
 
 ## Getting Help
 
-- Run `python tutorial.py --help` for command-line options
+- Run `uv run python tutorial.py --help` for command-line options
 - Each exercise includes detailed instructions in `instructions.md`
 - Reference solutions are provided in each exercise directory
+
+## Additional uv Commands
+
+Here are some useful uv commands for managing this project:
+
+```bash
+# Add a new dependency
+uv add package-name
+
+# Add a development dependency
+uv add --dev package-name
+
+# Remove a dependency
+uv remove package-name
+
+# Update all dependencies
+uv lock --upgrade
+
+# Run a script without activating the virtual environment
+uv run python script.py
+
+# Install the project in editable mode
+uv pip install -e .
+```
 
 ## Feedback and Contributions
 
@@ -135,4 +184,4 @@ This demo is provided as-is for educational purposes.
 
 ---
 
-Ready to get started? Run `python tutorial.py` and let's explore what Claude Code can do!
+Ready to get started? Run `uv run python tutorial.py` and let's explore what Claude Code can do!

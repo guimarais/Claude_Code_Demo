@@ -1,7 +1,10 @@
 [project]
 name = "claude-code-demo"
 version = "0.1.0"
-description = "Add your description here"
+description = "Interactive tutorial showcasing Claude Code's capabilities for software development"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "pytest>=7.4.0",
+    "colorama>=0.4.6",
+]
